@@ -1,0 +1,22 @@
+<section class="wrap">
+  <h1>Choose Your Ride</h1>
+  <p>Travel comfortably across Saudi Arabia with our range of private cars and spacious family vehicles. Photographs show the model. They are not a promise that a specific car is free.</p>
+  <div class="cards">
+    @for (vehicle of vehicles(); track vehicle.id) {
+      <article class="card">
+        <img [src]="vehicle.exteriorImage" [alt]="vehicle.name + ' exterior'" width="640" height="400" loading="lazy" />
+        <div class="pad">
+          <h2>{{ vehicle.name }}</h2>
+          <p>{{ vehicle.category }} · {{ vehicle.passengerMin }}–{{ vehicle.passengerMax }} passengers</p>
+          <p>{{ vehicle.luggageCapacity == null ? 'Luggage capacity is set by the administrator' : vehicle.luggageCapacity + ' luggage pieces' }}</p>
+          <p>{{ vehicle.startingPrice ? 'From SAR ' + vehicle.startingPrice : 'Price on request' }}</p>
+          <div class="row">
+            <a class="btn" [routerLink]="['/book']" [queryParams]="{ vehicle: vehicle.slug }">Book this vehicle</a>
+            <a class="btn ghost" [routerLink]="['/vehicles', vehicle.slug]">View details</a>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+  <a class="btn" routerLink="/book">Book Your Journey with Haramain Ride</a>
+</section>

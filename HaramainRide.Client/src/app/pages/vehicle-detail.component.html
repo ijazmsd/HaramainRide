@@ -1,0 +1,50 @@
+<section class="wrap">
+  @if (missing()) {
+    <h1>Vehicle not listed</h1>
+    <a routerLink="/vehicles">View all vehicles</a>
+  } @else if (vehicle(); as item) {
+    <div class="detail">
+      <div>
+        <img [src]="shot() || item.exteriorImage" [alt]="alt() || item.name + ' photograph'" width="960" height="600" />
+        <div class="row">
+          <button type="button" (click)="shot.set(item.exteriorImage)">Exterior</button>
+          @for (photo of item.interiorImages; track photo) {
+            <button type="button" (click)="shot.set(photo)"><img [src]="photo" alt="" loading="lazy" width="96" height="64" /></button>
+          }
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">{{ item.brand }}</p>
+        <h1>{{ item.name }}</h1>
+        <p>{{ item.category }}</p>
+        <p>Passengers: {{ item.passengerMin }}–{{ item.passengerMax }}</p>
+        <p>{{ item.luggageCapacity == null ? 'Luggage capacity is set by the administrator.' : 'Luggage: ' + item.luggageCapacity }}</p>
+        <p>{{ item.description }}</p>
+        <h2>Suitable for</h2>
+        <p>{{ item.suitableFor }}</p>
+        <h2>Features</h2>
+        @if (item.features.length === 0) {
+          <p>No features are listed until an administrator confirms them for this vehicle.</p>
+        } @else {
+          <ul>@for (feature of item.features; track feature) { <li>{{ feature }}</li> }</ul>
+        }
+        @if (item.interiorImages.length === 0) { <p>No interior photograph is on file.</p> }
+        <p>{{ item.startingPrice ? 'From SAR ' + item.startingPrice : 'Price on request' }}</p>
+        <p>Not a confirmed fare, and not a reserved vehicle.</p>
+        <a class="btn" [routerLink]="['/book']" [queryParams]="{ vehicle: item.slug }">Book this vehicle</a>
+        @if (item.credits.length) {
+          <h2>Photograph credits</h2>
+          <ul>
+            @for (credit of item.credits; track credit.source + credit.label) {
+              <li>{{ credit.label }}: {{ credit.author }}. {{ credit.license }}.
+                @if (credit.source) { <a [href]="credit.source" target="_blank" rel="noopener noreferrer">Source</a> }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  } @else {
+    <p>Loading</p>
+  }
+</section>
