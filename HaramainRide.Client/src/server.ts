@@ -16,7 +16,7 @@ const server = createServer(async (req, res) => {
     res.end(Buffer.from(await response.arrayBuffer()));
     return;
   }
-  const pathname = normalize(new URL(req.url ?? '/', 'http://localhost').pathname).replace(/^\(\.\.[/\\])+/, '');
+  const pathname = normalize(new URL(req.url ?? '/', 'http://localhost').pathname).replace(/^(\.\.[/\\])+/, '');
   const file = join(browserDist, pathname);
   if (existsSync(file) && statSync(file).isFile()) {
     res.statusCode = 200;

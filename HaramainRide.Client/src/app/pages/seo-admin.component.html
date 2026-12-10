@@ -1,0 +1,31 @@
+<section class="wrap">
+  <p><a routerLink="/admin">Operations</a></p>
+  <h1>SEO</h1>
+  <p>Titles and descriptions saved here override the built-in copy in the browser. Prerendered HTML updates on the next Angular build. Do not paste scripts.</p>
+  <h2>Missing fields in stored records</h2>
+  @for (row of audit(); track row.pageUrl + row.languageCode) {
+    <p>{{ row.languageCode }} {{ row.pageUrl }}: {{ row.problems.join(', ') }}</p>
+  } @empty { <p>No stored SEO problems, or the API is not running.</p> }
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <label>Page URL<input formControlName="pageUrl" /></label>
+    <label>Language<input formControlName="languageCode" /></label>
+    <label>Title<input formControlName="pageTitle" /></label>
+    <label>Meta description<textarea formControlName="metaDescription" rows="3"></textarea></label>
+    <label>Canonical URL<input formControlName="canonicalUrl" /></label>
+    <label>Robots<input formControlName="robotsDirective" /></label>
+    <label>H1<input formControlName="h1" /></label>
+    <label>Open Graph title<input formControlName="openGraphTitle" /></label>
+    <label>Open Graph description<textarea formControlName="openGraphDescription" rows="2"></textarea></label>
+    <label>Open Graph image path<input formControlName="openGraphImage" /></label>
+    <label>Schema JSON<textarea formControlName="schemaJson" rows="4"></textarea></label>
+    <label><input type="checkbox" formControlName="includeInSitemap" /> Include in sitemap</label>
+    <label><input type="checkbox" formControlName="isPublished" /> Published</label>
+    <button class="btn" type="submit">Save SEO</button>
+  </form>
+  @if (message()) { <p>{{ message() }}</p> }
+  <h2>Social preview</h2>
+  <article class="card pad">
+    <strong>{{ form.controls.openGraphTitle.value || form.controls.pageTitle.value || 'Title' }}</strong>
+    <p>{{ form.controls.openGraphDescription.value || form.controls.metaDescription.value }}</p>
+  </article>
+</section>
