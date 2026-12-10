@@ -1,0 +1,64 @@
+<header class="top">
+  <a class="brand" [routerLink]="['/', lang()]">Haramain Ride</a>
+  <nav class="desk">
+    <a [routerLink]="['/', lang(), 'book']" routerLinkActive="on">{{ nav()[0].label }}</a>
+    <a [routerLink]="['/', lang(), 'vehicles']" routerLinkActive="on">{{ nav()[1].label }}</a>
+    <a [routerLink]="nav()[2].href" routerLinkActive="on">{{ nav()[2].label }}</a>
+    <a [routerLink]="nav()[3].href" routerLinkActive="on">{{ nav()[3].label }}</a>
+    <a [routerLink]="nav()[4].href" routerLinkActive="on">{{ nav()[4].label }}</a>
+  </nav>
+  <div class="tools">
+    <label class="lang">
+      <span class="sr">Language</span>
+      <select [value]="lang()" (change)="go($any($event.target).value)">
+        @for (item of languages; track item.code) {
+          <option [value]="item.code">{{ item.label }}</option>
+        }
+      </select>
+    </label>
+    @if (auth.user(); as user) {
+      <a routerLink="/account">{{ user.fullName || 'My bookings' }}</a>
+      @if (auth.isAdmin()) { <a routerLink="/admin">Operations</a> }
+      <button type="button" (click)="auth.logout()">Log out</button>
+    } @else {
+      <a class="gold" routerLink="/login">Login</a>
+    }
+    <button type="button" class="menu" (click)="menuOpen.set(!menuOpen())" aria-label="Menu">Menu</button>
+  </div>
+</header>
+@if (menuOpen()) {
+  <nav class="mobile">
+    <a [routerLink]="['/', lang()]" (click)="menuOpen.set(false)">Home</a>
+    <a [routerLink]="['/', lang(), 'book']" (click)="menuOpen.set(false)">Book</a>
+    <a [routerLink]="['/', lang(), 'vehicles']" (click)="menuOpen.set(false)">Vehicles</a>
+    <a [routerLink]="['/', lang(), 'guides']" (click)="menuOpen.set(false)">Guides</a>
+  </nav>
+}
+<main>
+  <router-outlet />
+</main>
+<footer>
+  <p>Haramain Ride. Your Journey, Our Responsibility.</p>
+  <p>{{ lang() === 'ar' ? 'الطلب لا يحجز مركبة حتى يؤكد شريك موثّق.' : lang() === 'ur' ? 'درخواست گاڑی اس وقت تک محفوظ نہیں کرتی جب تک موثّق پارٹنر تصدیق نہ کرے۔' : lang() === 'id' ? 'Permintaan belum memesan kendaraan sampai mitra terverifikasi mengonfirmasi.' : 'A request does not reserve a vehicle until a verified partner confirms it.' }}</p>
+  <nav>
+    <a [routerLink]="pagePath('privacy')">Privacy</a>
+    <a [routerLink]="pagePath('terms')">Terms</a>
+    @if (chatUrl(); as url) {
+      <a [href]="url" target="_blank" rel="noopener noreferrer" (click)="whatsAppClick()">WhatsApp</a>
+    } @else {
+      <span>WhatsApp number is set by the administrator.</span>
+    }
+  </nav>
+</footer>
+@if (chatUrl(); as url) {
+  <a class="wa" [href]="url" target="_blank" rel="noopener noreferrer" aria-label="Chat with Haramain Ride" (click)="whatsAppClick()">WhatsApp</a>
+} @else {
+  <a class="wa" [routerLink]="pagePath('contact')" aria-label="Chat with Haramain Ride">WhatsApp</a>
+}
+@if (browserConsent()) {
+  <div class="consent">
+    <p>Analytics cookies stay off until you accept. No measurement ID is installed in the source code.</p>
+    <button type="button" (click)="acceptCookies()">Accept</button>
+    <button type="button" (click)="declineCookies()">Decline</button>
+  </div>
+}

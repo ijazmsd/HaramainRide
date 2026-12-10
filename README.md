@@ -130,3 +130,4 @@ Public pages are prerendered for English, Arabic, Urdu, and Indonesian. See [doc
 Verified in this workspace after the SEO work: `dotnet test` passed (4 tests), `ng build` prerendered 140 routes, and the English Umrah page HTML contained a title, canonical link, five hreflang tags, visible headings, and FAQ structured data. Search Console was not submitted from here. No ranking is guaranteed.
 
 `dotnet ef database update` was not run here because this machine has no SQL Server. NuGet reports known advisories on `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 10.0.0 and transitive `System.Security.Cryptography.Pkcs` 9.0.4. The Identity fix published as 11.0.1 targets .NET 11 and does not install on this .NET 10 project. Review those advisories before production.
+
