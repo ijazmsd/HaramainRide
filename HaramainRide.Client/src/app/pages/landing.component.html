@@ -1,0 +1,47 @@
+<section class="wrap narrow">
+  @if (page(); as item) {
+    <p class="eyebrow">Haramain Ride</p>
+    <h1>{{ item.copy[lang()].h1 }}</h1>
+    <p>{{ item.copy[lang()].lead }}</p>
+    @for (section of item.copy[lang()].sections; track section.heading) {
+      <h2>{{ section.heading }}</h2>
+      @for (paragraph of section.paragraphs; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+    }
+    @if (item.id === 'home') {
+      <div class="row">
+        <a class="btn" [routerLink]="['/', lang(), 'book']">{{ lang() === 'ar' ? 'اطلب الرحلة' : lang() === 'ur' ? 'سواری مانگیں' : lang() === 'id' ? 'Ajukan perjalanan' : 'Request a ride' }}</a>
+        <a class="btn ghost" [routerLink]="link('fleet')">{{ lang() === 'ar' ? 'المركبات' : lang() === 'ur' ? 'گاڑیاں' : lang() === 'id' ? 'Kendaraan' : 'Vehicles' }}</a>
+      </div>
+    } @else {
+      <p><a class="btn" [routerLink]="['/', lang(), 'book']">{{ lang() === 'ar' ? 'أرسل طلبًا' : lang() === 'ur' ? 'درخواست بھیجیں' : lang() === 'id' ? 'Kirim permintaan' : 'Send a request' }}</a></p>
+    }
+    @if (item.related.length) {
+      <h2>{{ lang() === 'ar' ? 'صفحات ذات صلة' : lang() === 'ur' ? 'متعلقہ صفحات' : lang() === 'id' ? 'Halaman terkait' : 'Related pages' }}</h2>
+      <ul>
+        @for (id of item.related; track id) {
+          <li><a [routerLink]="link(id)">{{ linkLabel(id) }}</a></li>
+        }
+      </ul>
+    }
+    @if (item.copy[lang()].faqs.length) {
+      <h2>{{ lang() === 'ar' ? 'أسئلة' : lang() === 'ur' ? 'سوالات' : lang() === 'id' ? 'Pertanyaan' : 'Questions' }}</h2>
+      @for (faq of item.copy[lang()].faqs; track faq.q) {
+        <h3>{{ faq.q }}</h3>
+        <p>{{ faq.a }}</p>
+      }
+    }
+    @if (guides().length) {
+      <h2>{{ lang() === 'id' ? 'Panduan' : 'Guides' }}</h2>
+      <ul>
+        @for (guide of guides(); track guide.slug) {
+          <li><a [routerLink]="['/', lang(), 'guides', guide.slug]">{{ guide.title }}</a><p>{{ guide.summary }}</p></li>
+        }
+      </ul>
+    }
+  } @else {
+    <h1>{{ lang() === 'ar' ? 'الصفحة غير موجودة' : lang() === 'ur' ? 'صفحہ نہیں ملا' : lang() === 'id' ? 'Halaman tidak ditemukan' : 'Page not found' }}</h1>
+    <a [routerLink]="['/', lang()]">{{ lang() === 'ar' ? 'الصفحة الرئيسية' : lang() === 'ur' ? 'ہوم' : lang() === 'id' ? 'Beranda' : 'Home' }}</a>
+  }
+</section>
