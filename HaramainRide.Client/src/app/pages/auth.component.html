@@ -1,0 +1,11 @@
+<section class="wrap narrow">
+  <h1>{{ mode === 'register' ? 'Create an account' : 'Log in' }}</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    @if (mode === 'register') { <label>Full name<input formControlName="fullName" /></label> }
+    <label>Email<input type="email" formControlName="email" /></label>
+    <label>Password<input type="password" formControlName="password" /></label>
+    @if (error()) { <p class="danger">{{ error() }}</p> }
+    <button class="btn" type="submit">{{ mode === 'register' ? 'Register' : 'Log in' }}</button>
+  </form>
+  @if (mode === 'login') { <p><a routerLink="/register">Create an account</a></p> }
+</section>

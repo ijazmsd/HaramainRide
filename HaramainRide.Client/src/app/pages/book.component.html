@@ -1,0 +1,59 @@
+<section class="wrap narrow">
+  <h1>Request a ride</h1>
+  <p>This sends a booking request. Status starts as Pending. A vehicle is not reserved, and no fare is confirmed, until a verified partner and an administrator review it.</p>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Vehicle
+      <select formControlName="fleetVehicleId">
+        <option value="">No specific vehicle</option>
+        @for (vehicle of vehicles(); track vehicle.id) {
+          <option [value]="vehicle.id">{{ vehicle.name }} ({{ vehicle.passengerMin }}–{{ vehicle.passengerMax }})</option>
+        }
+      </select>
+    </label>
+    <div class="grid">
+      <label>Pickup city
+        <select formControlName="pickupCity">
+          <option value="">Choose</option>
+          @for (city of cities(); track city.id) { <option [value]="city.name">{{ city.name }}</option> }
+        </select>
+      </label>
+      <label>Pickup location<input formControlName="pickupLocation" /></label>
+      <label>Drop-off city
+        <select formControlName="dropoffCity">
+          <option value="">Choose</option>
+          @for (city of cities(); track city.id) { <option [value]="city.name">{{ city.name }}</option> }
+        </select>
+      </label>
+      <label>Drop-off location<input formControlName="dropoffLocation" /></label>
+      <label>Pickup type
+        <select formControlName="pickupType">
+          <option>Airport</option><option>Hotel</option><option>Other</option>
+        </select>
+      </label>
+      <label>Journey
+        <select formControlName="journeyType"><option value="OneWay">One way</option><option value="Return">Return</option></select>
+      </label>
+      <label>Pickup date<input type="date" formControlName="pickupDate" /></label>
+      <label>Pickup time<input type="time" formControlName="pickupTime" /></label>
+      @if (form.controls.journeyType.value === 'Return') {
+        <label>Return date<input type="date" formControlName="returnDate" /></label>
+      }
+      <label>Flight number<input formControlName="flightNumber" /></label>
+      <label>Hotel name<input formControlName="hotelName" /></label>
+      <label>Adults<input type="number" formControlName="adults" min="1" /></label>
+      <label>Children<input type="number" formControlName="children" min="0" /></label>
+      <label>Infants<input type="number" formControlName="infants" min="0" /></label>
+      <label>Luggage<input type="number" formControlName="luggage" min="0" /></label>
+      <label>Full name<input formControlName="fullName" /></label>
+      <label>Country<input formControlName="country" /></label>
+      <label>Dial code<input formControlName="dialCode" /></label>
+      <label>Mobile<input formControlName="mobile" /></label>
+      <label>WhatsApp number<input formControlName="whatsAppNumber" /></label>
+      <label>Email<input type="email" formControlName="email" /></label>
+    </div>
+    <label>Notes<textarea formControlName="notes" rows="3"></textarea></label>
+    @if (error()) { <p class="danger">{{ error() }}</p> }
+    <button class="btn" type="submit" [disabled]="busy()">{{ busy() ? 'Sending…' : 'Submit request' }}</button>
+  </form>
+  <p><a routerLink="/login">Create an account</a> if you want the request saved to My Bookings. You can also submit as a guest.</p>
+</section>

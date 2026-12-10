@@ -1,0 +1,15 @@
+<section class="wrap">
+  <h1>My bookings</h1>
+  <label>Note for a cancellation request<textarea [formControl]="note" rows="2"></textarea></label>
+  @if (message()) { <p>{{ message() }}</p> }
+  @for (booking of bookings(); track booking.id) {
+    <article class="card pad">
+      <h2>{{ booking.reference }}</h2>
+      <p>{{ booking.status }} · {{ booking.vehicleName }}</p>
+      <p>{{ booking.pickupCity }} to {{ booking.dropoffCity }} · {{ booking.pickupDate }}</p>
+      <p>{{ booking.quotedPrice ? booking.currency + ' ' + booking.quotedPrice : 'Fare not confirmed' }}</p>
+      <p>{{ booking.cancellationRequested ? 'Cancellation requested' : '' }}</p>
+      <button type="button" (click)="cancel(booking.reference)">Request cancellation</button>
+    </article>
+  } @empty { <p>No bookings on this account yet.</p> }
+</section>

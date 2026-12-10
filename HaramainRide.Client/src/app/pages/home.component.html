@@ -1,0 +1,45 @@
+<section class="hero">
+  <p class="eyebrow">Haramain Ride</p>
+  <h1>Book Your Saudi Arabia Ride Before You Arrive.</h1>
+  <p>Travel with confidence across Saudi Arabia. Reserve your private airport transfer, family transportation, or intercity journey from anywhere in the world.</p>
+  <div class="row">
+    <a class="btn" routerLink="/book">Book Your Ride</a>
+    <a class="btn ghost" routerLink="/contact">Chat on WhatsApp</a>
+  </div>
+</section>
+<section class="wrap">
+  <h2>Choose Your Ride</h2>
+  <p>Travel comfortably across Saudi Arabia with our range of private cars and spacious family vehicles.</p>
+  <div class="cards">
+    @for (vehicle of vehicles(); track vehicle.id) {
+      <article class="card">
+        <img [src]="vehicle.exteriorImage" [alt]="vehicle.name + ' exterior'" width="640" height="400" loading="lazy" />
+        <div class="pad">
+          <p class="eyebrow">{{ vehicle.brand }}</p>
+          <h3>{{ vehicle.name }}</h3>
+          <p>{{ vehicle.category }} · {{ vehicle.passengerMin }}–{{ vehicle.passengerMax }} passengers</p>
+          <p>{{ vehicle.startingPrice ? 'From SAR ' + vehicle.startingPrice : 'Price on request' }}</p>
+          <div class="row">
+            <a class="btn" [routerLink]="['/book']" [queryParams]="{ vehicle: vehicle.slug }">Book this vehicle</a>
+            <a class="btn ghost" [routerLink]="['/vehicles', vehicle.slug]">View details</a>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <p>Vehicle list will appear when the API is running.</p>
+    }
+  </div>
+  <p><a routerLink="/vehicles">View all vehicles</a></p>
+</section>
+<section class="wrap">
+  <h2>Routes we can quote</h2>
+  <p>A published price appears only after an administrator sets one. Otherwise the route is a quote request.</p>
+  <ul class="routes">
+    @for (route of routes(); track route.id) {
+      <li>
+        <strong>{{ route.name }}</strong>
+        <span>{{ route.publishedFromPrice ? 'From SAR ' + route.publishedFromPrice : 'Price on request' }}</span>
+      </li>
+    }
+  </ul>
+</section>

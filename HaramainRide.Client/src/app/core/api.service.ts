@@ -82,3 +82,4 @@ export class ApiService {
     return this.http.post(`${this.base}/api/seo`, body);
   }
 }
+

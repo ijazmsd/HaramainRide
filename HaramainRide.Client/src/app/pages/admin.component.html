@@ -1,0 +1,43 @@
+<section class="wrap">
+  <p><a routerLink="/admin/seo">SEO titles, descriptions, and sitemap flags</a></p>
+  @if (stats(); as row) {
+    <div class="stats">
+      <p>Total {{ row.totalBookings }}</p>
+      <p>Pending {{ row.pending }}</p>
+      <p>Confirmed {{ row.confirmed }}</p>
+      <p>Completed {{ row.completed }}</p>
+      <p>Cancelled {{ row.cancelled }}</p>
+      <p>Quoted SAR {{ row.quotedTotal }}</p>
+    </div>
+  }
+  <h2>Bookings</h2>
+  @for (booking of bookings(); track booking.id) {
+    <p>{{ booking.reference }} · {{ booking.status }} · {{ booking.fullName }} · {{ booking.vehicleName }} · {{ booking.quotedPrice ?? 'no fare' }}</p>
+  }
+  <form [formGroup]="quote" (ngSubmit)="saveStatus()">
+    <h2>Update a booking</h2>
+    <label>Reference<input formControlName="reference" /></label>
+    <label>Status
+      <select formControlName="status">
+        <option>Pending</option><option>UnderReview</option><option>AwaitingPartnerConfirmation</option>
+        <option>AwaitingCustomerApproval</option><option>AwaitingPayment</option><option>Confirmed</option>
+        <option>DriverAssigned</option><option>InProgress</option><option>Completed</option><option>Cancelled</option><option>Refunded</option>
+      </select>
+    </label>
+    <label>Quoted fare SAR, optional<input formControlName="quotedPrice" /></label>
+    <button class="btn" type="submit">Save booking</button>
+  </form>
+  <h2>Partners</h2>
+  @for (partner of partners(); track partner['id']) {
+    <p>{{ partner['companyName'] }} · {{ partner['verificationStatus'] }}</p>
+  } @empty { <p>No partners yet. Add them through the partners API. Unverified partners cannot be assigned.</p> }
+  <form [formGroup]="whatsApp" (ngSubmit)="saveWhatsApp()">
+    <h2>WhatsApp</h2>
+    <label>Business number, digits only, no plus<input formControlName="businessNumber" /></label>
+    <label>Welcome message<textarea formControlName="welcomeMessage" rows="3"></textarea></label>
+    <label>Booking intro<textarea formControlName="bookingIntro" rows="2"></textarea></label>
+    <label>Support message<textarea formControlName="supportMessage" rows="2"></textarea></label>
+    <button class="btn" type="submit">Save WhatsApp</button>
+  </form>
+  @if (message()) { <p>{{ message() }}</p> }
+</section>
