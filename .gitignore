@@ -1,0 +1,36 @@
+# Build outputs
+bin/
+obj/
+dist/
+out/
+tmp/
+out-tsc/
+.angular/
+**/node_modules/
+**/coverage/
+*.log
+
+# Visual Studio and VS Code user files
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local databases, uploads, and secrets
+App_Data/
+*.mdf
+*.ldf
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+appsettings.Production.json
+*.pfx
+*.key
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db

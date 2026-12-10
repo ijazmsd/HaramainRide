@@ -1,0 +1,6 @@
+@HaramainRide.API_HostAddress = http://localhost:5116
+
+GET {{HaramainRide.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

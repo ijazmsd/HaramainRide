@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HaramainRide.API/HaramainRide.API.csproj" />
+    <Project Path="src/HaramainRide.Application/HaramainRide.Application.csproj" />
+    <Project Path="src/HaramainRide.Domain/HaramainRide.Domain.csproj" />
+    <Project Path="src/HaramainRide.Infrastructure/HaramainRide.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HaramainRide.Tests/HaramainRide.Tests.csproj" />
+  </Folder>
+</Solution>
